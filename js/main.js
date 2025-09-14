@@ -48,6 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
   window.dataManager = window.dataManager || {};
   window.ui = window.ui || {};
   
+  if (window.modalUtils) {
+    window.modalUtils.initModal();
+  } else {
+    console.warn('modalUtils not ready for initModal in main.js');
+  }
+
   // Load campaigns and render UI
   allCampaigns = window.dataManager.loadCampaignsFromLocalStorage();
   updateCampaignUI();
